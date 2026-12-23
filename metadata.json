@@ -1,0 +1,6 @@
+{
+  "name": "دليل المستخدمين",
+  "description": "صفحة متكاملة لإدارة وعرض المستخدمين مع بحث فوري وفلترة متقدمة وعرض جدولي وبطاقات وإدارة الأدوار والصلاحيات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
