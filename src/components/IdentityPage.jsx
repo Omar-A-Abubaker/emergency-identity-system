@@ -5,8 +5,7 @@ import { MedicalModalWidget } from './MedicalModalWidget.jsx';
 import { RelativesWidget } from './RelativesWidget.jsx';
 import { EmergencyMapWidget } from './EmergencyMapWidget.jsx';
 
-
-export function IdentityPage({ token, onUnauthorized }) {
+export function IdentityPage({ token, onUnauthorized, onStartRelativeChat }) {
   const [myCard, setMyCard] = useState(null);
   const [relatives, setRelatives] = useState([]);
   const [availableUsers, setAvailableUsers] = useState([]);
@@ -39,7 +38,7 @@ export function IdentityPage({ token, onUnauthorized }) {
       .then((data) => {
         if (data?.relatives) setRelatives(data.relatives);
       });
-  }, [token]);
+  }, [token, onUnauthorized]);
 
   useEffect(() => {
     if (!navigator.geolocation || !token) return;
@@ -65,7 +64,6 @@ export function IdentityPage({ token, onUnauthorized }) {
 
     return () => navigator.geolocation.clearWatch(watchId);
   }, [token]);
-
   const handleOpenMedical = async (card, isOwn, isEmergency = false) => {
     setActiveMedicalCard({ card, isOwn, isEmergency });
     const res = await fetch(`/api/identity/medical/${card.nationalId}`, {
@@ -211,21 +209,17 @@ export function IdentityPage({ token, onUnauthorized }) {
             >
               <X className="h-5 w-5" />
             </button>
-         
-
           </div>
-             <EmergencyMapWidget token={token} patientLat={sosAlert.lat} patientLng={sosAlert.lng} />
+          <EmergencyMapWidget token={token} patientLat={sosAlert.lat} patientLng={sosAlert.lng} />
         </div>
       )}
-
       {myCard ? (
-        <IdentityCardWidget card={myCard} onEdit={() =>
+        <IdentityCardWidget card={myCard} onEdit={() => 
 
          {
-          
             setEditForm(myCard);
             setIsEditing(true);
-          } }
+          }}
           onOpenMedical={(card) => handleOpenMedical(card, true, false)}
         />
       ) : (
@@ -240,6 +234,7 @@ export function IdentityPage({ token, onUnauthorized }) {
         onAddRelative={handleAddRelative}
         onDeleteRelative={handleDeleteRelative}
         onOpenMedical={(card) => handleOpenMedical(card, false, false)}
+        onStartRelativeChat={onStartRelativeChat}
       />
 
       {activeMedicalCard && (
